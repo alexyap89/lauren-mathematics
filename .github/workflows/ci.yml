@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'   # pinned to oldest supported runner runtime
+      - name: Engine tests
+        run: node --test tests/
+      - name: Lint gate (safety + playability)
+        run: node lint.js
+      - name: Autoplay reachability
+        run: node tools/play.js --seed 7 && node tools/play.js --seed 12345

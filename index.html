@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="description" content="Lauren Mathematics — a gentle counting game for young mathematicians: adding, taking away, groups and sharing.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Lauren Mathematics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home">
+    <div class="title-wrap">
+      <div class="kicker">Counting club · est. today</div>
+      <h1>Lauren <span class="amp">Mathematics</span></h1>
+      <div class="tagline">Adding, taking away, groups and sharing — one apple at a time.</div>
+    </div>
+
+    <div class="jar-row">
+      <div class="jar card"><div class="lbl">Star jar</div><div class="val gold" id="home-stars">0 ⭐</div></div>
+      <div class="jar card"><div class="lbl">Streak</div><div class="val terra" id="home-streak">0 🔥</div></div>
+      <div class="jar card"><div class="lbl">Solved</div><div class="val" id="home-solved">0 ✓</div></div>
+    </div>
+
+    <div class="level-card card">
+      <div class="level-top">
+        <div class="level-name" id="home-level-name">Adding to 5</div>
+        <div class="level-num" id="home-level-num">LEVEL 1 / 10</div>
+      </div>
+      <div class="dots" id="home-dots"></div>
+      <div class="dots-cap">five solves clear a level</div>
+    </div>
+
+    <button id="btn-play">Let's play ✦</button>
+
+    <div class="ops-grid">
+      <button class="op-card card" data-op="+"><div class="sym">+</div><div class="nm">Adding</div></button>
+      <button class="op-card card locked" data-op="-"><div class="lock hidden">🔒</div><div class="sym">−</div><div class="nm">Taking away</div><div class="unlock-at hidden">level 2</div></button>
+      <button class="op-card card locked" data-op="×"><div class="lock">🔒</div><div class="sym">×</div><div class="nm">Groups of</div><div class="unlock-at">level 5</div></button>
+      <button class="op-card card locked" data-op="÷"><div class="lock">🔒</div><div class="sym">÷</div><div class="nm">Sharing</div><div class="unlock-at">level 7</div></button>
+    </div>
+
+    <div class="settings-row">
+      <button class="set-btn" id="btn-sound">♪ sounds</button>
+      <button class="set-btn" id="btn-voice">🗣 reading</button>
+      <button class="set-btn" id="btn-reset">grown-ups: reset</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="hidden">
+    <div class="topbar">
+      <button id="btn-back">‹</button>
+      <div class="grow"></div>
+      <div class="chip" id="chip-level">Level <b>1</b></div>
+      <div class="chip stars">⭐ <b id="chip-stars">0</b></div>
+      <div class="chip streak">🔥 <b id="chip-streak">0</b></div>
+    </div>
+
+    <div class="prompt-card card">
+      <div class="op-sym" id="prompt-op">ADD</div>
+      <div id="prompt">How many in all?</div>
+    </div>
+
+    <div id="stage" class="card"></div>
+
+    <div id="choices"></div>
+
+    <div class="hint-row">
+      <button id="btn-hint">👆 count with me</button>
+    </div>
+
+    <div id="feedback"></div>
+  </section>
+
+</div>
+
+<div id="overlay-root"></div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
